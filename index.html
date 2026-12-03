@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf6ee;--card:#fff;--ink:#1d2340;--soft:#565c78;--coral:#ff6b4a;--teal:#137c78;--sun:#ffc857;--line:#e8dfd0}
+body.dark{--bg:#12162b;--card:#1c2140;--ink:#f6f1e8;--soft:#b6bbd6;--teal:#5fd0c8;--line:#2e355c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;transition:background .3s,color .3s}
+h1,h2,h3,.logo{font-family:Fraunces,Georgia,serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.wrap{width:min(1120px,100% - 40px);margin:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-size:1.35rem;font-weight:800}.logo span{color:var(--coral)}
+.links{display:flex;gap:28px;align-items:center;font-weight:500}
+.links a:hover,.links a.active{color:var(--coral)}
+.icon-btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:40px;height:40px;cursor:pointer;display:grid;place-items:center}
+#menu{display:none}
+section{padding:88px 0;scroll-margin-top:60px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+h1{font-size:clamp(2.5rem,6vw,4.4rem);margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--coral)}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:12px}
+.eyebrow{color:var(--teal);font-weight:700}
+p{color:var(--soft)}
+.btn{display:inline-block;padding:13px 26px;border-radius:99px;border:2px solid var(--ink);font:700 1rem 'DM Sans',sans-serif;cursor:pointer;background:transparent;color:var(--ink);transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.primary{background:var(--coral);border-color:var(--coral);color:#1d2340}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero svg,.thumb svg{width:100%;height:auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px}
+.card svg.i{width:38px;height:38px;stroke:var(--teal);fill:none;stroke-width:2;margin-bottom:16px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.filters button{padding:8px 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:500 .95rem 'DM Sans',sans-serif}
+.filters button.on{background:var(--ink);color:var(--bg)}
+.project{padding:0;overflow:hidden;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .2s,box-shadow .2s}
+.project:hover{transform:translateY(-6px);box-shadow:0 18px 36px #0002}
+.project div.body{padding:20px 24px}
+.tag{font-size:.8rem;font-weight:700;color:var(--teal)}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{background:var(--card);border:1px solid var(--line);padding:7px 16px;border-radius:99px}
+ol{list-style:none;counter-reset:s}
+ol li{counter-increment:s;border-bottom:1px solid var(--line);padding:16px 0}
+ol li::before{content:"0" counter(s);color:var(--coral);font-weight:700;margin-right:16px}
+form{display:grid;gap:14px}
+input,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+footer{background:#1d2340;color:#fff;padding:44px 0}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px}
+dialog{margin:auto;border:0;border-radius:22px;width:min(520px,92vw);background:var(--card);color:var(--ink);padding:28px}
+dialog::backdrop{background:#0009}
+dialog .btn{margin-top:20px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(max-width:800px){
+ .hero,.about,.grid{grid-template-columns:1fr}
+ section{padding:60px 0}
+ #menu{display:grid}
+ .links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--bg);flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+}
+</style>
+</head>
+<body>
+<header>
+ <nav class="wrap" aria-label="Main">
+  <a href="#home" class="logo"><b data-name></b><span>.</span></a>
+  <div style="display:flex;gap:16px;align-items:center">
+   <div class="links" id="links">
+    <a href="#home">Home</a><a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a>
+   </div>
+   <button class="icon-btn" id="theme" aria-label="Toggle dark mode">◐</button>
+   <button class="icon-btn" id="menu" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+ </nav>
+</header>
+
+<main>
+<section id="home" class="wrap hero">
+ <div>
+  <span class="eyebrow">Web &amp; Visual Design Portfolio</span>
+  <h1>Ideas, shaped into <em>bright</em> digital experiences.</h1>
+  <p>Hi, I'm <span data-name></span>. I design clear, friendly websites and visuals that help people find what they need.</p>
+  <div class="actions"><a class="btn primary" href="#work">View my work</a><a class="btn" href="#contact">Say hello</a></div>
+ </div>
+ <svg viewBox="0 0 420 400" role="img" aria-label="Illustration of a design workspace">
+  <circle cx="215" cy="200" r="185" fill="#ffc857"/>
+  <rect x="55" y="90" width="310" height="215" rx="18" fill="#1d2340"/>
+  <rect x="70" y="122" width="280" height="168" rx="8" fill="#fbf6ee"/>
+  <g fill="#ff6b4a"><circle cx="78" cy="106" r="5"/><circle cx="94" cy="106" r="5" fill="#ffc857"/><circle cx="110" cy="106" r="5" fill="#5fd0c8"/></g>
+  <rect x="86" y="140" width="120" height="14" rx="7" fill="#1d2340"/><rect x="86" y="164" width="90" height="8" rx="4" fill="#b6bbd6"/>
+  <rect x="86" y="188" width="64" height="22" rx="11" fill="#ff6b4a"/>
+  <circle cx="285" cy="180" r="42" fill="#137c78"/>
+  <path d="M70 290 L150 228 L205 270 L260 232 L350 290Z" fill="#5fd0c8"/>
+  <path d="M300 285l60 55-27 3 14 31-18 8-14-32-18 19z" fill="#ff6b4a" stroke="#1d2340" stroke-width="5"/>
+ </svg>
+</section>
+
+<section id="services" class="wrap">
+ <h2>What I do</h2><p>Three ways I turn a rough idea into something usable.</p>
+ <div class="grid">
+  <article class="card"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg><h3>Web Design</h3><p>Responsive layouts that work on phones and desktops.</p></article>
+  <article class="card"><svg class="i" viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg><h3>Branding</h3><p>Colors, type and logos that feel like one family.</p></article>
+  <article class="card"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>App Interfaces</h3><p>Simple screens with obvious next steps.</p></article>
+ </div>
+</section>
+
+<section id="work" class="wrap">
+ <h2>Selected concepts</h2><p>Sample concept projects. Click a card for details.</p>
+ <div class="filters" id="filters"></div>
+ <div class="grid" id="projects"></div>
+</section>
+
+<section id="about" class="wrap about">
+ <div>
+  <h2>About me</h2>
+  <p>I enjoy mixing color, type and a little code. My goal is design that looks good and is easy to use.</p>
+  <div class="chips"><span>Layout</span><span>Typography</span><span>HTML &amp; CSS</span><span>Prototyping</span></div>
+ </div>
+ <div>
+  <h3>How I work</h3>
+  <ol><li>Listen and understand the goal</li><li>Sketch several directions</li><li>Build a clickable prototype</li><li>Test, refine and publish</li></ol>
+ </div>
+</section>
+
+<section id="contact" class="wrap">
+ <div class="card about">
+  <div><h2>Let's make something.</h2><p>Have a project or a question? Send a message. The button opens your email app.</p><p id="mail" style="margin-top:16px;font-weight:700"></p></div>
+  <form id="form">
+   <input name="from" placeholder="Your name" aria-label="Your name" required>
+   <input name="subject" placeholder="Subject" aria-label="Subject" required>
+   <textarea name="message" rows="4" placeholder="Message" aria-label="Message" required></textarea>
+   <button class="btn primary">Send message</button>
+  </form>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="logo"><b data-name></b><span>.</span></div><div>© 2026 · Designed with color and care</div><a href="#home">Back to top ↑</a></div></footer>
+
+<dialog id="modal" aria-labelledby="m-title">
+ <div class="thumb" id="m-art"></div>
+ <h3 id="m-title" style="margin:18px 0 8px"></h3><p id="m-text"></p>
+ <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+
+<script>
+// ===== EDIT YOUR DETAILS HERE =====
+const NAME  = "Aaron Dwight J. Villarta";
+const EMAIL = "aarondwightv18@myyahoo.com";
+// ==================================
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll('[data-name]').forEach(e => e.textContent = NAME);
+document.title = NAME + " | Creative Portfolio";
+$('#mail').textContent = EMAIL;
+
+const art = (bg, shapes) => `<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${bg}"/>${shapes}</svg>`;
+const projects = [
+ ["Brew Corner","Web","A café website concept with a menu-first layout and warm colors.",
+  art("#ffc857",'<path d="M105 75h90v55a45 45 0 01-90 0z" fill="#1d2340"/><path d="M195 90h12a20 20 0 010 40h-14" fill="none" stroke="#1d2340" stroke-width="10"/><path d="M130 60q-12-15 0-30M165 60q-12-15 0-30" fill="none" stroke="#fff" stroke-width="7"/>')],
+ ["Leafline","Branding","An identity concept for a plant shop, built around one leaf shape.",
+  art("#137c78",'<path d="M90 160C80 60 160 30 240 40c5 90-50 140-150 120z" fill="#bfe8c9"/><path d="M90 160L205 70" stroke="#137c78" stroke-width="7"/>')],
+ ["StudyNest","App","A planner app concept that shows today\'s tasks at a glance.",
+  art("#ff6b4a",'<rect x="110" y="20" width="100" height="190" rx="16" fill="#1d2340"/><g fill="#fff"><rect x="122" y="48" width="76" height="30" rx="8"/><rect x="122" y="88" width="76" height="30" rx="8"/><rect x="122" y="128" width="76" height="30" rx="8"/></g>')],
+ ["Wander Notes","Web","A travel journal concept with large scenery and short stories.",
+  art("#9fd8ef",'<circle cx="240" cy="55" r="27" fill="#ffc857"/><path d="M0 200L100 70l70 90 45-50 105 90z" fill="#1d2340"/>')],
+ ["Sunday Market","Branding","A poster and logo concept for a weekend community market.",
+  art("#1d2340",'<path d="M70 90l20-45h140l20 45z" fill="#ff6b4a"/><rect x="90" y="90" width="140" height="75" fill="#fbf6ee"/><rect x="140" y="115" width="40" height="50" fill="#137c78"/>')],
+ ["Pulse Player","App","A music player concept with big controls and a calm screen.",
+  art("#c9b6ff",'<circle cx="160" cy="100" r="65" fill="#1d2340"/><path d="M142 68l50 32-50 32z" fill="#ffc857"/>')]
+];
+
+const grid = $('#projects');
+projects.forEach(([title, type, text, svg]) => {
+  const b = document.createElement('button');
+  b.className = 'card project'; b.dataset.type = type;
+  b.innerHTML = `<div class="thumb">${svg}</div><div class="body"><span class="tag">${type}</span><h3>${title}</h3></div>`;
+  b.onclick = () => { $('#m-art').innerHTML = svg; $('#m-title').textContent = title; $('#m-text').textContent = text; $('#modal').showModal(); };
+  grid.append(b);
+});
+["All","Web","Branding","App"].forEach((f, i) => {
+  const b = document.createElement('button');
+  b.textContent = f; if (!i) b.className = 'on';
+  b.onclick = () => {
+    document.querySelectorAll('#filters button').forEach(x => x.classList.toggle('on', x === b));
+    grid.querySelectorAll('.project').forEach(p => p.hidden = f !== "All" && p.dataset.type !== f);
+  };
+  $('#filters').append(b);
+});
+
+$('#theme').onclick = () => document.body.classList.toggle('dark');
+const toggleMenu = open => { $('#links').classList.toggle('open', open); $('#menu').setAttribute('aria-expanded', open); };
+$('#menu').onclick = () => toggleMenu(!$('#links').classList.contains('open'));
+$('#links').onclick = () => toggleMenu(false);
+
+const spy = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) document.querySelectorAll('.links a').forEach(a => a.classList.toggle('active', a.hash === '#' + e.target.id));
+}), {rootMargin: '-40% 0px -55% 0px'});
+document.querySelectorAll('main section').forEach(s => spy.observe(s));
+
+$('#form').onsubmit = e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.get('subject'))}&body=${encodeURIComponent(d.get('message') + "\n\nFrom: " + d.get('from'))}`;
+};
+</script>
+</body>
+</html>
